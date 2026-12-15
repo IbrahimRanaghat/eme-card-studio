@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EME Academy — 9:16 Placement Photo Card Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Control Panel -->
+    <aside class="sidebar">
+      <header class="brand-header">
+        <div class="brand-badge">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 10L6 22L32 34L58 22L32 10Z" fill="#38BDF8" />
+            <path d="M16 28V42C16 42 23 48 32 48C41 48 48 42 48 42V28L32 35.5L16 28Z" fill="#FFFFFF" />
+            <path d="M54 25V39" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+            <circle cx="54" cy="41" r="2.5" fill="#38BDF8" />
+          </svg>
+        </div>
+        <div>
+          <h1>EME Card Studio</h1>
+          <p>Auto BG Remove • 9:16 Placement Card</p>
+        </div>
+      </header>
+
+      <form id="cardForm" class="controls-form" onsubmit="return false;">
+        <!-- 1. Student Photo Upload (Auto BG Remove) -->
+        <section class="card-section">
+          <div class="section-title">
+            <span class="step-num">1</span>
+            <span>Student Photo</span>
+            <span class="pill-tag">Auto BG Remove</span>
+          </div>
+
+          <label class="dropzone" id="studentDropzone" for="studentPhotoInput">
+            <input type="file" id="studentPhotoInput" accept="image/*" hidden />
+            <div class="dropzone-content" id="studentDropContent">
+              <div class="upload-icon">📸</div>
+              <strong>Upload Student Photo</strong>
+              <span>Click or drag &amp; drop (JPG, PNG, WEBP)</span>
+            </div>
+            <div class="thumb-preview hidden" id="studentThumbWrap">
+              <img id="studentThumbImg" alt="Student cutout preview" />
+              <div class="thumb-meta">
+                <span id="studentFileName">photo.jpg</span>
+                <small>Click to change photo</small>
+              </div>
+            </div>
+          </label>
+
+          <!-- Background removal status bar -->
+          <div class="bg-status hidden" id="bgStatusBox" role="status" aria-live="polite">
+            <div class="bg-status-row">
+              <span class="spinner" id="bgSpinner"></span>
+              <span id="bgStatusText">Removing background...</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bgProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="inline-actions hidden" id="photoQuickActions">
+            <button type="button" class="btn-ghost" id="toggleOrigBtn">Use Original (No BG Remove)</button>
+            <button type="button" class="btn-ghost" id="resetPosBtn">Reset Position</button>
+          </div>
+        </section>
+
+        <!-- 2. Student & Course Details -->
+        <section class="card-section">
+          <div class="section-title">
+            <span class="step-num">2</span>
+            <span>Student &amp; Course Details</span>
+          </div>
+
+          <div class="field-group">
+            <label for="studentNameInput">Student Name</label>
+            <input
+              type="text"
+              id="studentNameInput"
+              placeholder="e.g. JOY RAJBANSHI"
+              value="JOY RAJBANSHI"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="courseNameInput">Course Name</label>
+            <input
+              type="text"
+              id="courseNameInput"
+              placeholder="e.g. DATA ANALYTICS"
+              value="DATA ANALYTICS"
+              autocomplete="off"
+            />
+            <label class="checkbox-row">
+              <input type="checkbox" id="prefixStudentOf" checked />
+              <span>Automatically add &ldquo;STUDENT OF&rdquo; prefix</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Company Logo Upload -->
+        <section class="card-section">
+          <div class="section-title">
+            <span class="step-num">3</span>
+            <span>Placed Company Logo</span>
+          </div>
+
+          <label class="dropzone compact" id="companyDropzone" for="companyLogoInput">
+            <input type="file" id="companyLogoInput" accept="image/*" hidden />
+            <div class="dropzone-content" id="companyDropContent">
+              <div class="upload-icon">🏢</div>
+              <strong>Upload Company Logo</strong>
+              <span>Auto-fits inside white badge</span>
+            </div>
+            <div class="thumb-preview hidden" id="companyThumbWrap">
+              <img id="companyThumbImg" alt="Company logo preview" />
+              <div class="thumb-meta">
+                <span id="companyFileName">logo.png</span>
+                <small>Click to change logo</small>
+              </div>
+            </div>
+          </label>
+
+          <div class="field-group" id="companyTextFallbackWrap">
+            <label for="companyFallbackText">Or Company Name (if no logo)</label>
+            <input
+              type="text"
+              id="companyFallbackText"
+              placeholder="e.g. Dr. P Banerji Homeopathic"
+              value=""
+              autocomplete="off"
+            />
+          </div>
+        </section>
+
+        <!-- 4. Fine-Tune Photo Position -->
+        <details class="card-section accordion">
+          <summary class="accordion-summary">
+            <span>Adjust Photo Position &amp; Size</span>
+            <span class="chevron">▾</span>
+          </summary>
+          <div class="accordion-body">
+            <div class="slider-row">
+              <label for="photoScale">Zoom <span id="photoScaleVal">100%</span></label>
+              <input type="range" id="photoScale" min="60" max="170" value="100" />
+            </div>
+            <div class="slider-row">
+              <label for="photoX">Left / Right <span id="photoXVal">0</span></label>
+              <input type="range" id="photoX" min="-300" max="300" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="photoY">Up / Down <span id="photoYVal">0</span></label>
+              <input type="range" id="photoY" min="-300" max="300" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="fadeStrength">Bottom Fade <span id="fadeStrengthVal">32%</span></label>
+              <input type="range" id="fadeStrength" min="0" max="55" value="32" />
+            </div>
+          </div>
+        </details>
+
+        <!-- 5. Template & Institute Settings -->
+        <details class="card-section accordion">
+          <summary class="accordion-summary">
+            <span>Card Text &amp; Institute Info</span>
+            <span class="chevron">▾</span>
+          </summary>
+          <div class="accordion-body">
+            <div class="field-group">
+              <label for="badgeTextInput">Top Green Badge</label>
+              <input type="text" id="badgeTextInput" value="Congratulations" />
+            </div>
+            <div class="field-group">
+              <label for="bgWordInput">Background Stacked Word</label>
+              <input type="text" id="bgWordInput" value="PLACED" />
+            </div>
+            <div class="field-group">
+              <label for="instituteNameInput">Institute Name</label>
+              <input type="text" id="instituteNameInput" value="EME ACADEMY" />
+            </div>
+            <div class="field-group">
+              <label for="tagline1Input">Tagline Line 1</label>
+              <input type="text" id="tagline1Input" value="EASTERN INDIA'S NO. 1" />
+            </div>
+            <div class="field-group">
+              <label for="tagline2Input">Tagline Line 2</label>
+              <input type="text" id="tagline2Input" value="PROFESSIONAL TRAINING INSTITUTE" />
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label for="phone1Input">Phone 1</label>
+                <input type="text" id="phone1Input" value="9093926145" />
+              </div>
+              <div class="field-group">
+                <label for="phone2Input">Phone 2</label>
+                <input type="text" id="phone2Input" value="9831284098" />
+              </div>
+            </div>
+          </div>
+        </details>
+      </form>
+    </aside>
+
+    <!-- Right Live 9:16 Preview & Export -->
+    <main class="preview-stage">
+      <div class="stage-toolbar">
+        <div class="stage-info">
+          <span class="ratio-pill">9:16</span>
+          <span>1080 × 1920 px HD</span>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn-secondary" id="downloadJpgBtn">Download JPG</button>
+          <button type="button" class="btn-primary" id="downloadPngBtn">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
